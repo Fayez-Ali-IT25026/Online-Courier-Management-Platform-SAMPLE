@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { branchesController } from './modules/branch/branch.controller.js';
+import router from './routes/index.js';
 // import router from './routes';
 // import globalErrorHandler from './middlewares/globalErrorHandler';
 
@@ -10,7 +11,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 
-app.get('/branches', branchesController.getAllBranches);
+app.use("/api/v1",router);
 
 app.get('/', (req, res) => {
   res.status(200).json({
