@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import { branchesController } from './modules/branch/branch.controller.js';
 // import router from './routes';
 // import globalErrorHandler from './middlewares/globalErrorHandler';
 
@@ -9,16 +10,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 
-app.get('/branches', (req, res) => {
-  const branches = [
-    { id: 1, name: 'Branch 1' },
-    { id: 2, name: 'Branch 2' },
-  ];
-  res.status(200).json({
-    success: true,
-    data: branches,
-  });
-});
+app.get('/branches', branchesController.getAllBranches);
 
 app.get('/', (req, res) => {
   res.status(200).json({
