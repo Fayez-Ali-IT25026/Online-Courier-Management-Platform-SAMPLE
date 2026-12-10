@@ -1,8 +1,7 @@
+import { branchesService } from "./branch.service.js";
+
 const getAllBranches = (req, res) => {
-  const branches = [
-    { id: 1, name: 'Branch 1' },
-    { id: 2, name: 'Branch 2' },
-  ];
+  const branches = branchesService.getAllBranches();
 
   res.status(200).json({
     success: true,
