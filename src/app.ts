@@ -2,7 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import { branchesController } from './modules/branch/branch.controller.js';
 import router from './routes/index.js';
-import { Request, Response, NextFunction } from 'express';
+import globalErrorHandler from './middlewares/globalErrorHandeller.js';
+// import { Request, Response, NextFunction } from 'express';
 // import router from './routes';
 // import globalErrorHandler from './middlewares/globalErrorHandler';
 
@@ -18,12 +19,7 @@ app.use("/api/v1",router);
 
 
 // Global error handler
-app.use((err:any, req:Request, res:Response, next:NextFunction) => {
-  res.status(500).json({
-    success: false,
-    message: "Internal server error",
-  });
-});
+app.use(globalErrorHandler);
 // Global error handler end
 
 
